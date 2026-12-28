@@ -9,7 +9,10 @@
     "start": "node server.js",
     "create-teacher": "node scripts/create-teacher.js",
     "reset-teacher-password": "node scripts/reset-teacher-password.js",
-    "seed:test-student": "node scripts/seed-test-student.js"
+    "seed:test-student": "node scripts/seed-test-student.js",
+    "db:create:test": "node scripts/schema-tool.js create-test",
+    "db:bootstrap:test": "node scripts/schema-tool.js bootstrap-test",
+    "db:check:test": "node scripts/schema-tool.js check-test"
   },
   "keywords": [],
   "author": "",
