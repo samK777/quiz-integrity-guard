@@ -1,0 +1,1084 @@
+{
+  "tables": [
+    "answers",
+    "attempts",
+    "batch_invites",
+    "batch_join_requests",
+    "batch_students",
+    "batches",
+    "questions",
+    "quiz_batches",
+    "quiz_invitation_batches",
+    "quiz_invitations",
+    "quizzes",
+    "schema_migrations",
+    "users",
+    "violations"
+  ],
+  "columns": [
+    {
+      "table_name": "answers",
+      "column_name": "answered_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "attempt_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "answers",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('answers_id_seq'::regclass)"
+    },
+    {
+      "table_name": "answers",
+      "column_name": "question_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "answers",
+      "column_name": "selected_option",
+      "data_type": "integer",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "attempt_number",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "end_time",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('attempts_id_seq'::regclass)"
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "is_auto_submitted",
+      "data_type": "boolean",
+      "not_null": false,
+      "default_expression": "false"
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "percentage",
+      "data_type": "numeric(5,2)",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "quiz_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "score",
+      "data_type": "integer",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "start_time",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "status",
+      "data_type": "character varying(20)",
+      "not_null": false,
+      "default_expression": "'in_progress'::character varying"
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "user_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "attempts",
+      "column_name": "violation_count",
+      "data_type": "integer",
+      "not_null": false,
+      "default_expression": "0"
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "batch_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "created_by",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "expires_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "id",
+      "data_type": "bigint",
+      "not_null": true,
+      "default_expression": "nextval('batch_invites_id_seq'::regclass)"
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "revoked_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_invites",
+      "column_name": "token_hash",
+      "data_type": "character(64)",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "batch_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "id",
+      "data_type": "bigint",
+      "not_null": true,
+      "default_expression": "nextval('batch_join_requests_id_seq'::regclass)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "requested_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "resolved_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "resolved_by",
+      "data_type": "integer",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "status",
+      "data_type": "character varying(16)",
+      "not_null": true,
+      "default_expression": "'pending'::character varying"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_students",
+      "column_name": "added_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "batch_students",
+      "column_name": "batch_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batch_students",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batches",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "batches",
+      "column_name": "created_by",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "batches",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('batches_id_seq'::regclass)"
+    },
+    {
+      "table_name": "batches",
+      "column_name": "name",
+      "data_type": "character varying(120)",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "questions",
+      "column_name": "correct_answer",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "questions",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('questions_id_seq'::regclass)"
+    },
+    {
+      "table_name": "questions",
+      "column_name": "options",
+      "data_type": "jsonb",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "questions",
+      "column_name": "question_order",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "questions",
+      "column_name": "question_text",
+      "data_type": "text",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "questions",
+      "column_name": "quiz_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_batches",
+      "column_name": "assigned_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "quiz_batches",
+      "column_name": "assigned_by",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_batches",
+      "column_name": "batch_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_batches",
+      "column_name": "quiz_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "column_name": "batch_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "column_name": "invitation_id",
+      "data_type": "bigint",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_invitations",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "column_name": "id",
+      "data_type": "bigint",
+      "not_null": true,
+      "default_expression": "nextval('quiz_invitations_id_seq'::regclass)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "column_name": "quiz_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_invitations",
+      "column_name": "revoked_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "quiz_invitations",
+      "column_name": "state",
+      "data_type": "character varying(16)",
+      "not_null": true,
+      "default_expression": "'invited'::character varying"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "audience_mode",
+      "data_type": "character varying(16)",
+      "not_null": true,
+      "default_expression": "'global'::character varying"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "description",
+      "data_type": "text",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "duration_minutes",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('quizzes_id_seq'::regclass)"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "is_active",
+      "data_type": "boolean",
+      "not_null": false,
+      "default_expression": "true"
+    },
+    {
+      "table_name": "quizzes",
+      "column_name": "title",
+      "data_type": "character varying(200)",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "applied_at",
+      "data_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "description",
+      "data_type": "text",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "version",
+      "data_type": "text",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "users",
+      "column_name": "email",
+      "data_type": "character varying(150)",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('users_id_seq'::regclass)"
+    },
+    {
+      "table_name": "users",
+      "column_name": "name",
+      "data_type": "character varying(100)",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "password_hash",
+      "data_type": "text",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "role",
+      "data_type": "character varying(20)",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "violations",
+      "column_name": "attempt_id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": null
+    },
+    {
+      "table_name": "violations",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expression": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "violations",
+      "column_name": "id",
+      "data_type": "integer",
+      "not_null": true,
+      "default_expression": "nextval('violations_id_seq'::regclass)"
+    },
+    {
+      "table_name": "violations",
+      "column_name": "message",
+      "data_type": "text",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "violations",
+      "column_name": "question_number",
+      "data_type": "integer",
+      "not_null": false,
+      "default_expression": null
+    },
+    {
+      "table_name": "violations",
+      "column_name": "type",
+      "data_type": "character varying(50)",
+      "not_null": true,
+      "default_expression": null
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "answers",
+      "name": "answers_attempt_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (attempt_id) REFERENCES attempts(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "answers",
+      "name": "answers_attempt_id_question_id_key",
+      "type": "u",
+      "definition": "UNIQUE (attempt_id, question_id)"
+    },
+    {
+      "table_name": "answers",
+      "name": "answers_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "answers",
+      "name": "answers_question_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (question_id) REFERENCES questions(id)"
+    },
+    {
+      "table_name": "answers",
+      "name": "answers_selected_option_check",
+      "type": "c",
+      "definition": "CHECK (selected_option >= 0)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_attempt_number_check",
+      "type": "c",
+      "definition": "CHECK (attempt_number > 0)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_quiz_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (quiz_id) REFERENCES quizzes(id)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_status_check",
+      "type": "c",
+      "definition": "CHECK (status::text = ANY (ARRAY['in_progress'::character varying::text, 'completed'::character varying::text, 'auto_submitted'::character varying::text]))"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_user_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_user_id_quiz_id_attempt_number_key",
+      "type": "u",
+      "definition": "UNIQUE (user_id, quiz_id, attempt_number)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_violation_count_check",
+      "type": "c",
+      "definition": "CHECK (violation_count >= 0)"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "batch_invites_batch_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "batch_invites_created_by_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "batch_invites_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "batch_invites_token_hash_key",
+      "type": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_batch_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_resolution_consistent",
+      "type": "c",
+      "definition": "CHECK (status::text = 'pending'::text AND resolved_at IS NULL AND resolved_by IS NULL OR (status::text = ANY (ARRAY['approved'::character varying, 'rejected'::character varying]::text[])) AND resolved_at IS NOT NULL AND resolved_by IS NOT NULL)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_resolved_by_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (resolved_by) REFERENCES users(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_status_check",
+      "type": "c",
+      "definition": "CHECK (status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'rejected'::character varying]::text[]))"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_student_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "batch_students",
+      "name": "batch_students_batch_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "batch_students",
+      "name": "batch_students_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (batch_id, student_id)"
+    },
+    {
+      "table_name": "batch_students",
+      "name": "batch_students_student_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "batches",
+      "name": "batches_created_by_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "batches",
+      "name": "batches_name_not_blank",
+      "type": "c",
+      "definition": "CHECK (length(btrim(name::text)) >= 1 AND length(btrim(name::text)) <= 120)"
+    },
+    {
+      "table_name": "batches",
+      "name": "batches_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "questions",
+      "name": "questions_correct_answer_check",
+      "type": "c",
+      "definition": "CHECK (correct_answer >= 0)"
+    },
+    {
+      "table_name": "questions",
+      "name": "questions_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "questions",
+      "name": "questions_quiz_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "questions",
+      "name": "questions_quiz_id_question_order_key",
+      "type": "u",
+      "definition": "UNIQUE (quiz_id, question_order)"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "quiz_batches_assigned_by_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (assigned_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "quiz_batches_batch_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "quiz_batches_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (quiz_id, batch_id)"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "quiz_batches_quiz_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "name": "quiz_invitation_batches_batch_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "name": "quiz_invitation_batches_invitation_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (invitation_id) REFERENCES quiz_invitations(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "name": "quiz_invitation_batches_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (invitation_id, batch_id)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_quiz_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_revoke_consistent",
+      "type": "c",
+      "definition": "CHECK (state::text = 'invited'::text AND revoked_at IS NULL OR state::text = 'revoked'::text AND revoked_at IS NOT NULL)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_state_check",
+      "type": "c",
+      "definition": "CHECK (state::text = ANY (ARRAY['invited'::character varying, 'revoked'::character varying]::text[]))"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_student_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_unique_student",
+      "type": "u",
+      "definition": "UNIQUE (quiz_id, student_id)"
+    },
+    {
+      "table_name": "quizzes",
+      "name": "quizzes_audience_mode_check",
+      "type": "c",
+      "definition": "CHECK (audience_mode::text = ANY (ARRAY['global'::character varying, 'batch'::character varying]::text[]))"
+    },
+    {
+      "table_name": "quizzes",
+      "name": "quizzes_duration_minutes_check",
+      "type": "c",
+      "definition": "CHECK (duration_minutes > 0)"
+    },
+    {
+      "table_name": "quizzes",
+      "name": "quizzes_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "schema_migrations",
+      "name": "schema_migrations_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (version)"
+    },
+    {
+      "table_name": "users",
+      "name": "users_email_key",
+      "type": "u",
+      "definition": "UNIQUE (email)"
+    },
+    {
+      "table_name": "users",
+      "name": "users_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "users",
+      "name": "users_role_check",
+      "type": "c",
+      "definition": "CHECK (role::text = ANY (ARRAY['student'::character varying::text, 'teacher'::character varying::text]))"
+    },
+    {
+      "table_name": "violations",
+      "name": "violations_attempt_id_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (attempt_id) REFERENCES attempts(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "violations",
+      "name": "violations_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "answers",
+      "name": "answers_attempt_id_question_id_key",
+      "definition": "CREATE UNIQUE INDEX answers_attempt_id_question_id_key ON public.answers USING btree (attempt_id, question_id)"
+    },
+    {
+      "table_name": "answers",
+      "name": "answers_pkey",
+      "definition": "CREATE UNIQUE INDEX answers_pkey ON public.answers USING btree (id)"
+    },
+    {
+      "table_name": "answers",
+      "name": "idx_answers_attempt",
+      "definition": "CREATE INDEX idx_answers_attempt ON public.answers USING btree (attempt_id)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_pkey",
+      "definition": "CREATE UNIQUE INDEX attempts_pkey ON public.attempts USING btree (id)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "attempts_user_id_quiz_id_attempt_number_key",
+      "definition": "CREATE UNIQUE INDEX attempts_user_id_quiz_id_attempt_number_key ON public.attempts USING btree (user_id, quiz_id, attempt_number)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "idx_attempts_quiz",
+      "definition": "CREATE INDEX idx_attempts_quiz ON public.attempts USING btree (quiz_id)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "idx_attempts_status",
+      "definition": "CREATE INDEX idx_attempts_status ON public.attempts USING btree (status)"
+    },
+    {
+      "table_name": "attempts",
+      "name": "idx_attempts_user",
+      "definition": "CREATE INDEX idx_attempts_user ON public.attempts USING btree (user_id)"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "batch_invites_pkey",
+      "definition": "CREATE UNIQUE INDEX batch_invites_pkey ON public.batch_invites USING btree (id)"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "batch_invites_token_hash_key",
+      "definition": "CREATE UNIQUE INDEX batch_invites_token_hash_key ON public.batch_invites USING btree (token_hash)"
+    },
+    {
+      "table_name": "batch_invites",
+      "name": "idx_batch_invites_one_unrevoked_per_batch",
+      "definition": "CREATE UNIQUE INDEX idx_batch_invites_one_unrevoked_per_batch ON public.batch_invites USING btree (batch_id) WHERE (revoked_at IS NULL)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "batch_join_requests_pkey",
+      "definition": "CREATE UNIQUE INDEX batch_join_requests_pkey ON public.batch_join_requests USING btree (id)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "idx_batch_join_requests_batch_status",
+      "definition": "CREATE INDEX idx_batch_join_requests_batch_status ON public.batch_join_requests USING btree (batch_id, status, requested_at DESC)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "idx_batch_join_requests_one_pending",
+      "definition": "CREATE UNIQUE INDEX idx_batch_join_requests_one_pending ON public.batch_join_requests USING btree (batch_id, student_id) WHERE ((status)::text = 'pending'::text)"
+    },
+    {
+      "table_name": "batch_join_requests",
+      "name": "idx_batch_join_requests_student",
+      "definition": "CREATE INDEX idx_batch_join_requests_student ON public.batch_join_requests USING btree (student_id, requested_at DESC)"
+    },
+    {
+      "table_name": "batch_students",
+      "name": "batch_students_pkey",
+      "definition": "CREATE UNIQUE INDEX batch_students_pkey ON public.batch_students USING btree (batch_id, student_id)"
+    },
+    {
+      "table_name": "batch_students",
+      "name": "idx_batch_students_student_id",
+      "definition": "CREATE INDEX idx_batch_students_student_id ON public.batch_students USING btree (student_id)"
+    },
+    {
+      "table_name": "batches",
+      "name": "batches_name_lower_unique",
+      "definition": "CREATE UNIQUE INDEX batches_name_lower_unique ON public.batches USING btree (lower((name)::text))"
+    },
+    {
+      "table_name": "batches",
+      "name": "batches_pkey",
+      "definition": "CREATE UNIQUE INDEX batches_pkey ON public.batches USING btree (id)"
+    },
+    {
+      "table_name": "batches",
+      "name": "idx_batches_created_by",
+      "definition": "CREATE INDEX idx_batches_created_by ON public.batches USING btree (created_by)"
+    },
+    {
+      "table_name": "questions",
+      "name": "questions_pkey",
+      "definition": "CREATE UNIQUE INDEX questions_pkey ON public.questions USING btree (id)"
+    },
+    {
+      "table_name": "questions",
+      "name": "questions_quiz_id_question_order_key",
+      "definition": "CREATE UNIQUE INDEX questions_quiz_id_question_order_key ON public.questions USING btree (quiz_id, question_order)"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "idx_quiz_batches_batch_id",
+      "definition": "CREATE INDEX idx_quiz_batches_batch_id ON public.quiz_batches USING btree (batch_id)"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "idx_quiz_batches_quiz_id",
+      "definition": "CREATE INDEX idx_quiz_batches_quiz_id ON public.quiz_batches USING btree (quiz_id)"
+    },
+    {
+      "table_name": "quiz_batches",
+      "name": "quiz_batches_pkey",
+      "definition": "CREATE UNIQUE INDEX quiz_batches_pkey ON public.quiz_batches USING btree (quiz_id, batch_id)"
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "name": "idx_quiz_invitation_batches_batch",
+      "definition": "CREATE INDEX idx_quiz_invitation_batches_batch ON public.quiz_invitation_batches USING btree (batch_id)"
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "name": "idx_quiz_invitation_batches_invitation",
+      "definition": "CREATE INDEX idx_quiz_invitation_batches_invitation ON public.quiz_invitation_batches USING btree (invitation_id)"
+    },
+    {
+      "table_name": "quiz_invitation_batches",
+      "name": "quiz_invitation_batches_pkey",
+      "definition": "CREATE UNIQUE INDEX quiz_invitation_batches_pkey ON public.quiz_invitation_batches USING btree (invitation_id, batch_id)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "idx_quiz_invitations_quiz_id",
+      "definition": "CREATE INDEX idx_quiz_invitations_quiz_id ON public.quiz_invitations USING btree (quiz_id)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "idx_quiz_invitations_student_id",
+      "definition": "CREATE INDEX idx_quiz_invitations_student_id ON public.quiz_invitations USING btree (student_id, state)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_pkey",
+      "definition": "CREATE UNIQUE INDEX quiz_invitations_pkey ON public.quiz_invitations USING btree (id)"
+    },
+    {
+      "table_name": "quiz_invitations",
+      "name": "quiz_invitations_unique_student",
+      "definition": "CREATE UNIQUE INDEX quiz_invitations_unique_student ON public.quiz_invitations USING btree (quiz_id, student_id)"
+    },
+    {
+      "table_name": "quizzes",
+      "name": "quizzes_pkey",
+      "definition": "CREATE UNIQUE INDEX quizzes_pkey ON public.quizzes USING btree (id)"
+    },
+    {
+      "table_name": "schema_migrations",
+      "name": "schema_migrations_pkey",
+      "definition": "CREATE UNIQUE INDEX schema_migrations_pkey ON public.schema_migrations USING btree (version)"
+    },
+    {
+      "table_name": "users",
+      "name": "users_email_key",
+      "definition": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+    },
+    {
+      "table_name": "users",
+      "name": "users_pkey",
+      "definition": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+    },
+    {
+      "table_name": "violations",
+      "name": "idx_violations_attempt",
+      "definition": "CREATE INDEX idx_violations_attempt ON public.violations USING btree (attempt_id)"
+    },
+    {
+      "table_name": "violations",
+      "name": "idx_violations_created",
+      "definition": "CREATE INDEX idx_violations_created ON public.violations USING btree (created_at)"
+    },
+    {
+      "table_name": "violations",
+      "name": "violations_pkey",
+      "definition": "CREATE UNIQUE INDEX violations_pkey ON public.violations USING btree (id)"
+    }
+  ],
+  "baseline_version": "bootstrap-v1",
+  "source_database": "local isolated quiz_integrity_guard_test (schema metadata only)"
+}
